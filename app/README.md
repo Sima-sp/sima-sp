@@ -506,8 +506,8 @@ Vindo de um bueiro ("Como a IA chega a esse nível"), o simulador abre com o lug
 dele (`/ia?ponto=ID`) e dá a mesma resposta que a tela do bueiro.
 
 Os números da tela (12.621 alagamentos, 31 % avisados com 2,4 h de antecedência, 5 vezes mais
-acerto por região) vêm de `claude/ai-service-estado-e-decisoes.md`. Se o modelo for treinado de
-novo, é ali e em `src/telas/ComoFunciona.jsx` que eles mudam.
+acerto por região) vêm dos relatórios de treino da IA (`ia/reports/`). Se o modelo for treinado de
+novo, é em `src/telas/ComoFunciona.jsx` que eles mudam.
 
 ## Primeiro uso
 
@@ -893,8 +893,6 @@ hospedagem estática sem configurar o servidor.
 | A IA aprender o peso do sensor | Meses de leituras de verdade, com registro de quando alagou |
 | Gráfico de 12 h com dados reais | Histórico de leituras por sensor (hoje só na demonstração) |
 | App nas lojas (APK) | Capacitor |
-
-O mapa completo de construção está no projeto: `claude/app-mapa-de-construcao.md`.
 
 ## Como o grupo trabalha
 
