@@ -5,7 +5,7 @@ mede a distância até a água e envia a leitura por Wi-Fi. Junto vem o **servid
 (Node), que recebe essa leitura: os dois mudam juntos, porque o formato do envio
 (`{"device":"bueiro_01","distancia":32.4}`) é o contrato entre eles.
 
-Código do grupo do IoT, como usado na feira de 07/10/2026. Até 06/11/2026 ficava na pasta `iot/`
+Código do grupo do IoT. Até 06/11/2026 ficava na pasta `iot/`
 do app (hoje a pasta `app/` deste repositório). O painel que mostra a leitura continua no app (`sensor.html`).
 
 ```
@@ -91,7 +91,7 @@ o git.
 
 | Variável | Padrão | Para quê |
 |---|---|---|
-| `BACKEND_URL` | vazio | Endereço do backend, ex.: `http://localhost:8080`. Vazio = só o painel, nada vai ao backend (o plano B da banca) |
+| `BACKEND_URL` | vazio | Endereço do backend, ex.: `http://localhost:8080`. Vazio = só o painel, nada vai ao backend (uso só local) |
 | `SENSOR_CHAVE` | vazio | Chave do sensor, gerada pelo admin em `POST /admin/sensores/{id}/chave`. Nunca no código, em print ou no grupo |
 | `SENSOR_CODIGO` | `bueiro_01` | O sensor dono da chave (o `device` do firmware). Só ele vai ao backend |
 | `INTERVALO_REPASSE_S` | `30` | A cada quantos segundos a mediana vai ao backend |

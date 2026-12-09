@@ -1,7 +1,7 @@
 # SIMA-SP · infraestrutura
 
 Sobe o SIMA-SP completo com um comando: MySQL, serviço de IA ([`ia/`](../ia)) e backend
-([`backend/`](../backend)) (#60). É a base da hospedagem (#61) e o **plano B da banca**: tudo no
+([`backend/`](../backend)) (#60). É a base da hospedagem (#61) e também roda tudo num
 notebook, sem depender da nuvem.
 
 | Serviço | De onde vem | Porta no computador |
@@ -39,9 +39,9 @@ O `.env` não vai para o git. Para gerar à mão: `openssl rand -base64 48` para
 `npx web-push generate-vapid-keys` para as chaves do push. O `gerar-env.sh` precisa de bash (no
 Windows, o Git Bash).
 
-## Plano B no notebook da banca
+## Tudo no notebook, sem nuvem
 
-Ensaiar **no notebook que vai à banca**, com tudo já baixado antes do dia.
+Com tudo já baixado, o sistema inteiro roda num notebook.
 
 1. **Sistema:** `docker compose up -d` nesta pasta.
 2. **Sensor de bancada:** no Swagger, entre com o admin do `.env` (`POST /auth/login`, cole o
@@ -54,7 +54,7 @@ Ensaiar **no notebook que vai à banca**, com tudo já baixado antes do dia.
    chave em `SENSOR_CHAVE`; depois `npm start`. Em `http://localhost:3000/api/estado` deve aparecer
    `"backend": "ligado"`.
 4. **App:** o app do GitHub Pages abre em https e o navegador não deixa ele chamar um backend em
-   http no notebook. Na banca, rode o app no próprio notebook, que repassa `/api` ao backend.
+   http no notebook. Rode o app no próprio notebook, que repassa `/api` ao backend.
    Crie `app/.env.local` com uma linha só, `VITE_API_URL=/api`, pelo editor ou assim:
 
    ```

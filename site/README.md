@@ -6,7 +6,7 @@ São Paulo), feita em **Next.js** e publicada como site estático.
 Ela conta o projeto em oito partes: o topo, com uma tampa de bueiro que enche conforme o clima
 escolhido; como funciona (medir, prever, avisar); **o app de verdade rodando num telefone**; o
 quanto a IA acerta; o protótipo do sensor; o que é de verdade e o que é simulado; quem fez, com o
-material para a banca; e o convite para abrir o mapa.
+material do projeto; e o convite para abrir o mapa.
 
 O app em si fica na pasta [`app/`](../app) deste repositório, publicado em
 `https://sima-sp.github.io/sima-sp/app/`.
@@ -50,7 +50,7 @@ Tudo é opcional e tem valor padrão (`lib/config.js`). Para mudar, copie `.env.
 | `NEXT_PUBLIC_EMAIL` | Contato do rodapé | vazio (o contato não aparece) |
 | `NEXT_PUBLIC_REPOSITORIO` | Link para o código | `https://github.com/Sima-sp/sima-sp` |
 | `NEXT_PUBLIC_URL_VIDEO` | Vídeo da demonstração, na seção "Quem fez" | vazio (o link não aparece) |
-| `NEXT_PUBLIC_URL_TCC` | Texto do TCC, na seção "Quem fez" | vazio (o link não aparece) |
+| `NEXT_PUBLIC_URL_TCC` | Texto do trabalho escrito, na seção "Quem fez" | vazio (o link não aparece) |
 
 Para ver a página com o app da sua máquina no telefone: rode o app (`npm run demo` na pasta
 dele) e use `NEXT_PUBLIC_URL_APP=http://localhost:5173/`.
@@ -70,7 +70,7 @@ components/landing/     uma seção por arquivo
   Ia.jsx                o quanto a IA acerta, com os números dos testes
   Sensor.jsx            o protótipo do sensor e o desenho do bueiro em corte
   Projeto.jsx           o que é de verdade e o que é simulado na demonstração
-  Equipe.jsx            quem fez, o curso e a escola, e o material para a banca (código, vídeo, TCC, QR code)
+  Equipe.jsx            quem fez, o curso e a escola, e o material do projeto (código, vídeo, texto, QR code)
   ChamadaFinal.jsx      o convite final e os telefones de emergência
   Rodape.jsx
   Icones.jsx            ícones e a marca da "tampa que enche"
@@ -123,7 +123,7 @@ A página e o app precisam dizer a mesma coisa. Onde cada afirmação vive:
   100 % (o bueiro cheio). O desenho usa medidas de exemplo do balde (`MEDIDAS`), até a calibração
   da #55.
 - **Quem fez** (`lib/equipe.js`): a lista da equipe só aparece quando estiver preenchida. O vídeo e
-  o texto do TCC aparecem quando os endereços forem definidos (ver "Configuração").
+  o texto do trabalho aparecem quando os endereços forem definidos (ver "Configuração").
 - **O que é de verdade** (`Projeto.jsx`): os lugares, a IA, as ruas e as rotas e o protótipo são
   reais; as leituras dos bueiros e o clima são simulados. Num sistema de risco, dizer o que é
   inventado importa tanto quanto mostrar o que funciona.
@@ -171,9 +171,9 @@ npx qrcode -t png -e M -q 4 -w 1024 -d 0f1113 -l ffffff -o qr-sima.png "https://
   telas de imitação (entrou o app de verdade), a seção de bairros com números inventados e a
   paleta azulada (entrou a paleta neutra do app). Entraram a tampa que reage ao clima, as
   seções da IA, do sensor e do que é de verdade, os links reais e a publicação no GitHub Pages.
-- **16/11/2026:** começa a versão da banca (#64). O topo segue a regra nova da IA (a chuva extrema
+- **16/11/2026:** nova versão da página (#64). O topo segue a regra nova da IA (a chuva extrema
   no MO-06 é alto, não crítico), a seção da IA diz que crítico é só medição, os limites do sensor
-  ficam num lugar só e entra a seção "Quem fez", com o material para a banca e o QR code. O
+  ficam num lugar só e entra a seção "Quem fez", com o material do projeto e o QR code. O
   e-mail pessoal saiu do rodapé.
 
 ## Como o grupo trabalha
