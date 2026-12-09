@@ -1,7 +1,7 @@
 # SIMA-SP — Serviço de IA (previsão de alagamentos)
 
-Serviço Python do **SIMA-SP** (Sistema Inteligente de Monitoramento de Alagamentos em São Paulo,
-TCC). Ele estima a **probabilidade de alagamento nas próximas 3 horas** para cada ponto
+Serviço Python do **SIMA-SP** (Sistema Inteligente de Monitoramento de Alagamentos em São Paulo).
+Ele estima a **probabilidade de alagamento nas próximas 3 horas** para cada ponto
 monitorado (bueiro, boca de lobo, via crítica), junta a leitura de água do sensor nessa conta e
 devolve um **nível de risco**: BAIXO / MEDIO / ALTO pela previsão, e CRITICO só quando o sensor
 **mede** o bueiro transbordando (ADR 0006). O backend Java chama o serviço por HTTP.
@@ -26,7 +26,7 @@ devolve um **nível de risco**: BAIXO / MEDIO / ALTO pela previsão, e CRITICO s
 10. [Tempo real](#10-tempo-real)
 11. [Testes](#11-testes)
 12. [Docker](#12-docker)
-13. [Limitações (para o TCC)](#13-limitações-para-o-tcc)
+13. [Limitações](#13-limitações)
 14. [Documentação complementar](#14-documentação-complementar)
 
 ---
@@ -143,7 +143,7 @@ ml-service/
 └── docs/
     ├── recomendacoes.md       ← ★ decisões e sugestões para discutir
     ├── coleta-dados.md        ← roteiro do próximo passo
-    ├── treinamento.md         ← método detalhado (para o capítulo do TCC)
+    ├── treinamento.md         ← método detalhado
     ├── tempo-real.md          ← fluxo ao vivo, cache e falhas
     ├── integracao-backend.md  ← mudanças no Java (DTOs, tabela, agendador, compose)
     └── adr/                   ← registros de decisão de arquitetura
@@ -268,7 +268,7 @@ Monta a tabela ponto × hora (detalhes na seção 8) e grava Parquet + resumo JS
 frequência histórica + a lista de pontos da versão.
 
 ### `src/baseline.py`
-Classificador por limiares de chuva acumulada: é a régua do TCC e o modo regras do serviço.
+Classificador por limiares de chuva acumulada: é a linha de base de comparação e o modo regras do serviço.
 ⚠️ **Os limiares são provisórios**: copie os do `RiskClassificationService.java`.
 
 ### `src/modelos.py`
@@ -307,7 +307,7 @@ Ver seções 9 e 10.
 
 ## 8. Como o treinamento funciona
 
-Versão resumida. O método completo, para o capítulo do TCC, está em
+Versão resumida. O método completo está em
 [`docs/treinamento.md`](docs/treinamento.md).
 
 1. **Dataset** (`src/dataset.py`)
@@ -545,7 +545,7 @@ docker build -t sima-ml-service .  # só a imagem
 
 ---
 
-## 13. Limitações (para o TCC)
+## 13. Limitações
 
 - **Rótulo proxy**: alagamento registrado ≠ bueiro transbordando.
 - **Viés das fontes**: o CGE cobre vias principais (CET) e o GeoSampa depende de chamados; a

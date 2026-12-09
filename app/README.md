@@ -17,7 +17,7 @@ npm run demo      # força a demonstração, mesmo com backend configurado no .e
 npm run demo:rede # demonstração acessível pelo celular na mesma rede
 npm test          # testes das regras de dados
 npm run build     # gera a pasta dist/ (HTML/CSS/JS puro)
-npm run build:demo  # o mesmo, já em modo demonstração (para publicar a versão da feira)
+npm run build:demo  # o mesmo, já em modo demonstração (para publicar a versão de demonstração)
 npm run preview   # serve a dist/ para conferir o build
 npm run ruas      # gera de novo o trecho de rua de cada ponto (precisa de internet; ver "Ruas afetadas")
 npm run painel    # gera o painel do sensor num arquivo só: dist-painel/sima-sensor.html (ver "Sensor ao vivo")
@@ -58,7 +58,7 @@ quem apresenta: ela pode ser revista em Menu → "Rever a apresentação".
 No mapa afastado, bueiros próximos viram um **anel com a quantidade no meio**: cada cor do anel é
 a parte do grupo naquele nível. Tocar no anel aproxima.
 
-Para a feira: o mapa de fundo (ruas) vem da internet. No app publicado, o que já foi visto fica
+O mapa de fundo (ruas) vem da internet. No app publicado, o que já foi visto fica
 guardado no aparelho (ver "Sem internet", abaixo); em área nunca aberta, os bueiros aparecem sobre
 um fundo liso. As rotas sempre precisam de internet.
 
@@ -90,9 +90,8 @@ Para o backend funcionar com o app publicado ele precisa de **https** (um app em
 chamar um backend em `http`) e de CORS liberado para `https://sima-sp.github.io` (já é o padrão do
 perfil `prod` do backend). O push também só funciona assim.
 
-**Na banca:** publicar pela última vez no congelamento (27/11), conferir no ar e não publicar de
-novo até a apresentação. Se a hospedagem do backend não sair, o plano B é o notebook: `npm run dev`
-com `VITE_API_URL=/api` e o backend local.
+**Sem hospedagem:** o app roda no notebook com o backend local: `npm run dev` com
+`VITE_API_URL=/api` (ver `infra/README.md`).
 
 Uma vez só, no repositório: **Settings → Pages → Source: GitHub Actions**. Em organização no plano
 gratuito o Pages só funciona em repositório público.
@@ -523,7 +522,7 @@ pergunta se a pessoa tocar no botão.
 
 ## Modo vitrine
 
-Para feiras: com o **modo vitrine** ligado (Menu → "Modo vitrine", só na demonstração), o app
+Para deixar o app em exposição: com o **modo vitrine** ligado (Menu → "Modo vitrine", só na demonstração), o app
 passeia sozinho quando ninguém está mexendo, e para no primeiro toque. Vem desligado.
 
 - **Quando começa:** depois de 45 segundos sem toque, tecla ou rolagem, em qualquer tela (ele
@@ -531,8 +530,8 @@ passeia sozinho quando ninguém está mexendo, e para no primeiro toque. Vem des
   Não começa com a apresentação de primeiro uso aberta nem com o app em segundo plano.
 - **O que mostra** (uma volta dura 74 s e recomeça): sol → a chuva forte chegando, com a cidade
   inteira e o aviso por região → um bueiro em risco de perto, com a rua pintada e o cartão
-  aberto → chuva extrema → um bueiro crítico de perto → o sol de volta. É a mesma história do
-  roteiro de quem apresenta.
+  aberto → chuva extrema → um bueiro crítico de perto → o sol de volta. É a história que mostra o
+  app inteiro.
 - **Quando para:** no primeiro toque, tecla ou rolagem. Nada é desfeito: o clima e o mapa ficam
   como estavam e a pessoa continua dali. No mapa, o aviso "Modo vitrine · toque para usar o app"
   fica à vista enquanto o passeio roda.

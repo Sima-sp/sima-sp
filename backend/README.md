@@ -1,6 +1,6 @@
 # SIMA-SP · backend
 
-API do SIMA-SP (Sistema Inteligente de Monitoramento de Alagamentos em São Paulo), TCC.
+API do SIMA-SP (Sistema Inteligente de Monitoramento de Alagamentos em São Paulo).
 Recebe os sensores, guarda leituras e previsões e serve o app e o site.
 
 - Java 21, Spring Boot, Spring Data JPA, Spring Security
@@ -65,8 +65,8 @@ como sensores, para o mapa inteiro mostrar a previsão real, e marca o sensor de
 ## Acesso
 
 A documentação completa das rotas fica no **Swagger**: `http://localhost:8080/swagger-ui.html`.
-Para as rotas com login, entre em `POST /auth/login` e cole o `token` em **Authorize**. Na banca,
-o Swagger serve de tela do admin (cadastrar sensor, gerar a chave, resolver alerta).
+Para as rotas com login, entre em `POST /auth/login` e cole o `token` em **Authorize**. Sem tela própria de admin,
+o Swagger serve para isso (cadastrar sensor, gerar a chave, resolver alerta).
 
 | Rota | Quem |
 |---|---|
@@ -86,7 +86,7 @@ Sair (#6): `POST /auth/logout` com o token responde `204`, e esse token para de 
 (`401`), não só quando vencer. Outras sessões da mesma pessoa (outro aparelho) continuam. O app
 chama a rota e apaga o token guardado. A lista de tokens cancelados fica em memória até cada um
 vencer: ao reiniciar o backend ela some, e um token que saiu pelo logout volta a valer até vencer
-(no máximo 1 h, `security.jwt.expiration-seconds`). Para um backend só, como o da banca, basta;
+(no máximo 1 h, `security.jwt.expiration-seconds`). Para um backend só, basta;
 com mais de uma instância, a lista teria de ir para o banco.
 
 Privacidade e abuso (#19):
@@ -145,7 +145,7 @@ Os nomes seguem uma regra só (#20): substantivo no caminho e o verbo HTTP dizen
 - `POST /ocorrencias` (logado, `multipart/form-data`): `tipo` (`BUEIRO_ENTUPIDO`, `ALAGAMENTO`,
   `LIXO_NA_VIA`, `OUTRO`), `descricao` (até 500), `latitude`, `longitude` e, opcional, `foto`.
 - Todo relato nasce `PENDENTE`. O admin aprova (`{"situacao":"APROVADA"}`) ou recusa com motivo
-  (`{"situacao":"RECUSADA","motivo":"..."}`). Na banca, a análise é feita pelo Swagger.
+  (`{"situacao":"RECUSADA","motivo":"..."}`). A análise pode ser feita pelo Swagger.
 - O mapa (`GET /ocorrencias`) mostra só os aprovados há menos de `OCORRENCIA_VALIDADE` (padrão 24 h),
   sem nada de quem relatou. O autor acompanha os dele em `GET /usuarios/me/ocorrencias`.
 - Foto: só JPEG ou PNG de verdade (conferido pelos primeiros bytes), até 5 MB (`413` acima).
